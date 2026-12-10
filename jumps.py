@@ -1,6 +1,4 @@
 """Count EVERY tangent-point jump > 100 km (not just the largest per profile) by altitude band.
-
-Answers: do jumps occur only at the top of the profile, or also inside the F region (150-500 km)?
 """
 from __future__ import annotations
 
