@@ -7,3 +7,56 @@ node_modules
 # Generated files
 .psci
 output
+
+# Large COSMIC-2 / ionPrf data & archives
+*.nc
+*.nc4
+*.cdf
+*.hdf
+*.h5
+*.hdf5
+*.csv
+*.csv.gz
+*.tsv
+*.parquet
+*.feather
+*.zip
+*.tar
+*.tar.gz
+*.gz
+*.7z
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+
+# Generated outputs & presentation binaries
+*.pptx
+*.ppt
+*.docx
+*.pdf
+*.xlsx
+qc_out*/
+presentation_assets*/
+*.log
+
+# Python / Jupyter caches & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.conda/
+
+# Secrets & local OS files
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+.DS_Store
+Thumbs.db
+Desktop.ini

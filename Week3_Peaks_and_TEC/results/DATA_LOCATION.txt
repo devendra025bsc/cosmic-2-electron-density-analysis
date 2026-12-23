@@ -1,0 +1,4 @@
+Full daily Week 3 .csv.gz tables (~3.71 GB compressed, 2020-2024) are kept in place:
+  C:\ionprf_data\03_Week3_Peaks_and_TEC\peaks
+  C:\ionprf_data\03_Week3_Peaks_and_TEC\peak_tec
+Re-run builder with --include-daily to copy them into this folder.
