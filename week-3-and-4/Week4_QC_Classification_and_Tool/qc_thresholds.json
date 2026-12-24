@@ -1,0 +1,608 @@
+{
+  "version": "2.1.0",
+  "description": "Transparent QC classification & validation config mapped to Formosat-7/COSMIC-2 ionPrf Week1-Week3 daily datasets (units: el/cm3, km, TECU). Starting defaults anchored to your summary stats \u2014 calibrate empirical cutoffs with `validate`.",
+  "fill_values": [
+    -999.0,
+    -999.9,
+    -9999.0
+  ],
+  "primary_dataset": "qc1",
+  "datasets": {
+    "qc1": {
+      "dir": "01_Week1_Data_Integrity/qc1",
+      "filename_regex": "^ionPrf_qc1_(\\d{4})_(\\d{3})\\.csv\\.gz$",
+      "join_key": "file",
+      "usecols": [
+        "tar_day",
+        "file",
+        "flags",
+        "occulting_sat_id",
+        "setting",
+        "edmax",
+        "edmaxalt",
+        "edmaxlat",
+        "edmaxlon",
+        "edmaxlct",
+        "critfreq",
+        "n_total",
+        "n_valid",
+        "max_gap_km",
+        "median_dz_km",
+        "alt_min",
+        "alt_max",
+        "valid_frac_win",
+        "peak_alt_km",
+        "peak_ne_cm3",
+        "peak_rel_diff",
+        "n_neg",
+        "min_ne_cm3",
+        "drift_km",
+        "structural_fail"
+      ],
+      "rename": {
+        "flags": "qc1_flags",
+        "occulting_sat_id": "sat_id"
+      }
+    },
+    "qc2": {
+      "dir": "01_Week1_Data_Integrity/qc2",
+      "filename_regex": "^ionPrf_qc2_(\\d{4})_(\\d{3})\\.csv\\.gz$",
+      "join_key": "file",
+      "usecols": [
+        "file",
+        "flags",
+        "nmf2",
+        "hmf2",
+        "fof2_mhz",
+        "n_f",
+        "nneg_f",
+        "neg_f_depth",
+        "rough_rms",
+        "rough_max",
+        "grad_max",
+        "n_extra_peaks"
+      ],
+      "rename": {
+        "flags": "qc2_flags",
+        "nmf2": "qc2_nmf2",
+        "hmf2": "qc2_hmf2",
+        "fof2_mhz": "qc2_fof2_mhz",
+        "neg_f_depth": "qc2_neg_f_depth",
+        "n_extra_peaks": "qc2_n_extra_peaks"
+      }
+    },
+    "qc_upstream": {
+      "dir": "01_Week1_Data_Integrity/qc",
+      "filename_regex": "^qc_(\\d{4})_(\\d{3})\\.csv\\.gz$",
+      "join_key": "file",
+      "usecols": [
+        "file",
+        "qc_class",
+        "qc_label",
+        "qc_flags",
+        "ext_peak_flags",
+        "pass_strict",
+        "pass_assimilation",
+        "pass_peak_f2",
+        "pass_full_tec"
+      ],
+      "rename": {
+        "qc_class": "up_qc_class",
+        "qc_label": "up_qc_label",
+        "qc_flags": "up_qc_flags",
+        "ext_peak_flags": "up_ext_peak_flags",
+        "pass_strict": "up_pass_strict",
+        "pass_assimilation": "up_pass_assimilation",
+        "pass_peak_f2": "up_pass_peak_f2",
+        "pass_full_tec": "up_pass_full_tec"
+      }
+    },
+    "rough": {
+      "dir": "02_Week2_Smoothness_Fluctuations/roughness",
+      "filename_regex": "^ionPrf_rough_(\\d{4})_(\\d{3})\\.csv\\.gz$",
+      "join_key": "file",
+      "usecols": [
+        "file",
+        "status",
+        "nmf2",
+        "hmf2",
+        "peak_near_top",
+        "sig_F",
+        "rel_F",
+        "mrd_F",
+        "rms_rel_F",
+        "jump_raw_F_rel",
+        "jump_F_rel",
+        "jump_F_sig",
+        "n_spike_E",
+        "n_spike_F",
+        "n_spike_core",
+        "max_spike_z_F",
+        "max_spike_z_core",
+        "n_wide_F",
+        "max_wide_z_F",
+        "spike_frac_F",
+        "n_peaks_F",
+        "peak_prom_extra_max",
+        "neg_depth_F",
+        "n_neg_F",
+        "n_neg_E"
+      ],
+      "rename": {
+        "status": "rough_status",
+        "nmf2": "rough_nmf2",
+        "hmf2": "rough_hmf2",
+        "n_peaks_F": "rough_n_peaks_F"
+      }
+    },
+    "roughflags": {
+      "dir": "02_Week2_Smoothness_Fluctuations/roughness",
+      "filename_regex": "^ionPrf_roughflags_(\\d{4})_(\\d{3})\\.csv\\.gz$",
+      "join_key": "file",
+      "usecols": [
+        "file",
+        "rough_flags"
+      ],
+      "rename": {}
+    },
+    "peaks": {
+      "dir": "03_Week3_Peaks_and_TEC/peaks",
+      "filename_regex": "^ionPrf_peaks_(\\d{4})_(\\d{3})\\.csv\\.gz$",
+      "join_key": "file",
+      "usecols": [
+        "file",
+        "status",
+        "nmf2",
+        "hmf2",
+        "fit_ok",
+        "fof2_mhz",
+        "h_eff_km",
+        "raw_bias_rel",
+        "hmf2_raw_shift_km",
+        "prom_main_rel",
+        "peak_at_top",
+        "peak_at_bottom",
+        "n_extra_peaks",
+        "extra_above",
+        "extra_below",
+        "tec_90_500",
+        "cov_90_500",
+        "tec_total",
+        "cov_total",
+        "tec_neg",
+        "tec_neg_frac",
+        "slab_km",
+        "topside_frac",
+        "tec_rms_rel",
+        "tec_bias_rel",
+        "nm_vs_edmax_rel",
+        "hm_vs_edmaxalt_km",
+        "fof2_vs_critfreq"
+      ],
+      "rename": {
+        "status": "peaks_status",
+        "n_extra_peaks": "peaks_n_extra_peaks"
+      }
+    },
+    "peakflags": {
+      "dir": "03_Week3_Peaks_and_TEC/peaks",
+      "filename_regex": "^ionPrf_peakflags_(\\d{4})_(\\d{3})\\.csv\\.gz$",
+      "join_key": "file",
+      "usecols": [
+        "file",
+        "peak_flags"
+      ],
+      "rename": {}
+    },
+    "peak_tec": {
+      "dir": "03_Week3_Peaks_and_TEC/peak_tec",
+      "filename_regex": "^peak_tec_(\\d{4})_(\\d{3})\\.csv\\.gz$",
+      "join_key": "file",
+      "usecols": [
+        "file",
+        "n_pts",
+        "nmf2_cm3",
+        "hmf2_km",
+        "max_dh_km",
+        "is_edge_peak",
+        "n_sig_peaks",
+        "n_major_peaks",
+        "tec_pos_tecu",
+        "tec_neg_frac",
+        "slab_thick_km",
+        "flag_no_iono_pts",
+        "flag_low_alt_spike",
+        "flag_neg_nmf2",
+        "flag_hmf2_oob",
+        "flag_attr_mismatch",
+        "flag_multi_peak",
+        "flag_major_double_peak",
+        "flag_high_neg_tec",
+        "flag_gap",
+        "flag_truncated_top",
+        "flag_slab_outlier"
+      ],
+      "rename": {
+        "n_pts": "ptec_n_pts",
+        "nmf2_cm3": "ptec_nmf2_cm3",
+        "hmf2_km": "ptec_hmf2_km",
+        "max_dh_km": "ptec_max_dh_km",
+        "tec_neg_frac": "ptec_neg_frac",
+        "slab_thick_km": "ptec_slab_thick_km"
+      }
+    }
+  },
+  "scoring": {
+    "start": 100,
+    "penalty_hard": 50,
+    "penalty_soft": 15,
+    "penalty_info": 0
+  },
+  "classification": {
+    "soft_reject_count": 3
+  },
+  "rules": [
+    {
+      "id": "STRUCTURAL_FAIL",
+      "bit": 0,
+      "severity": "HARD",
+      "type": "is_true",
+      "metric": "structural_fail",
+      "enabled": true,
+      "rationale": "Week 1 structural integrity failure (qc1.structural_fail)."
+    },
+    {
+      "id": "LOW_VALID_POINTS",
+      "bit": 1,
+      "severity": "HARD",
+      "type": "threshold",
+      "metric": "n_valid",
+      "op": "<",
+      "threshold": 50,
+      "enabled": true,
+      "rationale": "Too few valid altitude samples to resolve the F2 layer reliably."
+    },
+    {
+      "id": "LOW_VALID_FRAC",
+      "bit": 2,
+      "severity": "HARD",
+      "type": "threshold",
+      "metric": "valid_frac_win",
+      "op": "<",
+      "threshold": 0.8,
+      "enabled": true,
+      "rationale": "Low fraction of valid samples in the analysis altitude window."
+    },
+    {
+      "id": "LARGE_ALT_GAP",
+      "bit": 3,
+      "severity": "HARD",
+      "type": "threshold",
+      "metric": "ptec_max_dh_km",
+      "op": ">",
+      "threshold": 10.0,
+      "enabled": true,
+      "rationale": "Severe vertical sampling gap (>10 km) on peak_tec full-profile spacing (qc1.max_gap_km max was 5.40 km)."
+    },
+    {
+      "id": "MODERATE_ALT_GAP",
+      "bit": 4,
+      "severity": "SOFT",
+      "type": "threshold",
+      "metric": "ptec_max_dh_km",
+      "op": ">",
+      "threshold": 3.0,
+      "enabled": true,
+      "rationale": "Coarse vertical sampling gap (>3 km, above p99.5=2.67 km) on peak_tec full-profile spacing."
+    },
+    {
+      "id": "HIGH_BOT_ALT",
+      "bit": 5,
+      "severity": "HARD",
+      "type": "threshold",
+      "metric": "alt_min",
+      "op": ">",
+      "threshold": 120.0,
+      "enabled": true,
+      "rationale": "Profile starts above 120 km, missing E/bottomside region."
+    },
+    {
+      "id": "TRUNCATED_TOP",
+      "bit": 6,
+      "severity": "SOFT",
+      "type": "threshold",
+      "metric": "alt_max",
+      "op": "<",
+      "threshold": 500.0,
+      "enabled": true,
+      "rationale": "Top altitude truncated below 500 km (~0.03% in 2020 year_stability.csv)."
+    },
+    {
+      "id": "MISSING_PEAK_META",
+      "bit": 7,
+      "severity": "HARD",
+      "type": "missing_any",
+      "columns": [
+        "nmf2",
+        "hmf2"
+      ],
+      "enabled": true,
+      "rationale": "F2 peak parameters nmf2 or hmf2 from Week 3 peaks table are missing/NaN."
+    },
+    {
+      "id": "PEAK_FIT_FAIL",
+      "bit": 8,
+      "severity": "HARD",
+      "type": "is_zero",
+      "metric": "fit_ok",
+      "enabled": true,
+      "rationale": "F2 peak fit did not converge (peaks.fit_ok == 0; ~0.7% in by_year_con.csv)."
+    },
+    {
+      "id": "HMF2_OUT_OF_RANGE",
+      "bit": 9,
+      "severity": "HARD",
+      "type": "outside",
+      "metric": "hmf2",
+      "low": 150.0,
+      "high": 600.0,
+      "enabled": true,
+      "rationale": "hmF2 outside [150, 600] km (~1.42% in hmf2_window_sweep.csv)."
+    },
+    {
+      "id": "NMF2_OUT_OF_RANGE",
+      "bit": 10,
+      "severity": "HARD",
+      "type": "outside",
+      "metric": "nmf2",
+      "low": 1000.0,
+      "high": 10000000.0,
+      "enabled": true,
+      "rationale": "NmF2 outside [1e3, 1e7] el/cm3 (descriptive.csv p01=3.89e4, p99=3.06e6, max=9.48e6)."
+    },
+    {
+      "id": "PEAK_AT_TOP",
+      "bit": 11,
+      "severity": "HARD",
+      "type": "is_true",
+      "metric": "peak_at_top",
+      "enabled": true,
+      "rationale": "Detected peak hits upper altitude edge (~1.11% in flag_rates.csv)."
+    },
+    {
+      "id": "PEAK_AT_BOTTOM",
+      "bit": 12,
+      "severity": "HARD",
+      "type": "is_true",
+      "metric": "peak_at_bottom",
+      "enabled": true,
+      "rationale": "Detected peak hits lower altitude edge."
+    },
+    {
+      "id": "NEG_DEPTH_F_HIGH",
+      "bit": 13,
+      "severity": "HARD",
+      "type": "threshold",
+      "metric": "neg_depth_F",
+      "op": ">",
+      "threshold": 0.375,
+      "enabled": true,
+      "rationale": "Calibrated v2.1 from sensitivity sweep (0.25->0.375): reduces nightside denominator bias (6.99%->3.15% flagged)."
+    },
+    {
+      "id": "NEG_DEPTH_F_ELEVATED",
+      "bit": 14,
+      "severity": "SOFT",
+      "type": "threshold",
+      "metric": "neg_depth_F",
+      "op": ">",
+      "threshold": 0.15,
+      "enabled": true,
+      "rationale": "Calibrated v2.1 from sensitivity sweep (0.10->0.15): trims correlated SOFT stacking with TEC_NEG_ELEVATED."
+    },
+    {
+      "id": "TEC_NEG_HIGH",
+      "bit": 15,
+      "severity": "HARD",
+      "type": "threshold",
+      "metric": "tec_neg_frac",
+      "op": ">",
+      "threshold": 0.25,
+      "enabled": true,
+      "rationale": "Severe negative TEC fraction (>0.25) biases integrated TEC."
+    },
+    {
+      "id": "TEC_NEG_ELEVATED",
+      "bit": 16,
+      "severity": "SOFT",
+      "type": "threshold",
+      "metric": "tec_neg_frac",
+      "op": ">",
+      "threshold": 0.1,
+      "enabled": true,
+      "rationale": "Moderate negative TEC fraction (>0.10)."
+    },
+    {
+      "id": "LOW_TEC_COV_90_500",
+      "bit": 17,
+      "severity": "SOFT",
+      "type": "threshold",
+      "metric": "cov_90_500",
+      "op": "<",
+      "threshold": 0.85,
+      "enabled": true,
+      "rationale": "Incomplete altitude coverage inside 90-500 km for vTEC integration."
+    },
+    {
+      "id": "TEC_FWD_MISFIT",
+      "bit": 18,
+      "severity": "SOFT",
+      "type": "threshold",
+      "metric": "tec_rms_rel",
+      "op": ">",
+      "threshold": 0.05,
+      "enabled": true,
+      "rationale": "High relative RMS mismatch between forward and calibrated TEC (median ~0.0011, p95 ~0.0048)."
+    },
+    {
+      "id": "ATTR_NM_DISAGREE",
+      "bit": 19,
+      "severity": "SOFT",
+      "type": "abs_threshold",
+      "metric": "nm_vs_edmax_rel",
+      "op": ">",
+      "threshold": 0.2,
+      "enabled": true,
+      "rationale": "|NmF2 - edmax| / edmax > 20% (~3.98% in attribute_disagreement_by_year.csv)."
+    },
+    {
+      "id": "ATTR_HM_DISAGREE",
+      "bit": 20,
+      "severity": "SOFT",
+      "type": "abs_threshold",
+      "metric": "hm_vs_edmaxalt_km",
+      "op": ">",
+      "threshold": 50.0,
+      "enabled": true,
+      "rationale": "|hmF2 - edmaxalt| > 50 km (~4.76% in attribute_disagreement_by_year.csv)."
+    },
+    {
+      "id": "SPIKE_CORE_DETECTED",
+      "bit": 21,
+      "severity": "SOFT",
+      "type": "threshold",
+      "metric": "max_spike_z_core",
+      "op": ">",
+      "threshold": 10.0,
+      "enabled": true,
+      "rationale": "Calibrated v2.1: replace noisy n_spike_core>=1 (27.8%) with core spike z-score >10.0 (above p95=9.63)."
+    },
+    {
+      "id": "MULTI_PEAK_STRUCTURE",
+      "bit": 22,
+      "severity": "INFO",
+      "type": "threshold",
+      "metric": "peaks_n_extra_peaks",
+      "op": ">=",
+      "threshold": 1,
+      "enabled": true,
+      "rationale": "Extra F-region peak detected \u2014 retain in REVIEW_STRUCTURE for plasma bubbles, TIDs, or F3 layers."
+    },
+    {
+      "id": "PTEC_NO_IONO_PTS",
+      "bit": 23,
+      "severity": "HARD",
+      "type": "is_true",
+      "metric": "flag_no_iono_pts",
+      "enabled": true,
+      "rationale": "peak_tec flagged no valid ionospheric points."
+    },
+    {
+      "id": "PTEC_LOW_ALT_SPIKE",
+      "bit": 24,
+      "severity": "SOFT",
+      "type": "is_true",
+      "metric": "flag_low_alt_spike",
+      "enabled": true,
+      "rationale": "peak_tec flagged low-altitude spike."
+    },
+    {
+      "id": "PTEC_SLAB_OUTLIER",
+      "bit": 25,
+      "severity": "SOFT",
+      "type": "is_true",
+      "metric": "flag_slab_outlier",
+      "enabled": true,
+      "rationale": "peak_tec flagged anomalous slab thickness."
+    },
+    {
+      "id": "PTEC_MAJOR_DOUBLE_PEAK",
+      "bit": 26,
+      "severity": "INFO",
+      "type": "is_true",
+      "metric": "flag_major_double_peak",
+      "enabled": true,
+      "rationale": "peak_tec flagged major double peak \u2014 retain in REVIEW_STRUCTURE."
+    },
+    {
+      "id": "ROUGH_REL_F_HIGH",
+      "bit": 27,
+      "severity": "HARD",
+      "type": "threshold",
+      "metric": "rel_F",
+      "op": ">",
+      "threshold": 0.05,
+      "enabled": true,
+      "rationale": "Calibrated v2.1 at ~p99.5 (0.0505; max=1017.2) to catch gross F-region roughness artifacts."
+    },
+    {
+      "id": "JUMP_F_REL_HIGH",
+      "bit": 28,
+      "severity": "HARD",
+      "type": "threshold",
+      "metric": "jump_F_rel",
+      "op": ">",
+      "threshold": 1.0,
+      "enabled": true,
+      "rationale": "Calibrated v2.1 at ~p99.5 (0.9838; max=5100.1) to flag density jumps >=100% of reference density."
+    },
+    {
+      "id": "MAX_SPIKE_Z_CORE_HIGH",
+      "bit": 29,
+      "severity": "HARD",
+      "type": "threshold",
+      "metric": "max_spike_z_core",
+      "op": ">",
+      "threshold": 15.0,
+      "enabled": true,
+      "rationale": "Calibrated v2.1 between p99 (14.16) and p99.5 (17.24) to reject extreme core F-region spikes."
+    },
+    {
+      "id": "DRIFT_KM_HIGH",
+      "bit": 30,
+      "severity": "SOFT",
+      "type": "threshold",
+      "metric": "drift_km",
+      "op": ">",
+      "threshold": 4000.0,
+      "enabled": true,
+      "rationale": "Calibrated v2.1 SOFT flag above p95 (3885.2 km; p50=1315.6 km is normal COSMIC-2 geometry)."
+    }
+  ],
+  "distribution_metrics": [
+    "nmf2",
+    "hmf2",
+    "fof2_mhz",
+    "n_valid",
+    "valid_frac_win",
+    "max_gap_km",
+    "alt_min",
+    "alt_max",
+    "drift_km",
+    "neg_depth_F",
+    "n_neg_F",
+    "rel_F",
+    "rms_rel_F",
+    "mrd_F",
+    "jump_F_rel",
+    "jump_F_sig",
+    "n_spike_F",
+    "n_spike_core",
+    "max_spike_z_F",
+    "max_spike_z_core",
+    "tec_90_500",
+    "cov_90_500",
+    "tec_neg_frac",
+    "tec_rms_rel",
+    "slab_km",
+    "nm_vs_edmax_rel",
+    "hm_vs_edmaxalt_km",
+    "prom_main_rel",
+    "peaks_n_extra_peaks",
+    "ptec_max_dh_km",
+    "ptec_neg_frac",
+    "ptec_slab_thick_km",
+    "edmaxlat",
+    "edmaxlct"
+  ]
+}
