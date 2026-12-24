@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# data and results are large; never commit them
+data/
+*.tar.gz
+*.csv.gz
+*.part
+integrity_*.csv
+integrity_*.json
